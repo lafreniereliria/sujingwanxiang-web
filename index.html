@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溯鲸万象 · SUJING WANXIANG｜面向高校与个人的科研软件工程工作室</title>
+  <meta name="description" content="溯鲸万象是位于北京海淀的软件与科研系统研发工作室，工程团队来自字节、百度、蚂蚁、快手，顾问团队为985与QS前20硕博。承接数据管理、科学可视化、模型仿真、系统集成及软著、第三方鉴定与成果转化服务。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 13.5C3 9.35786 6.80558 6 11.5 6C15.17 6 18.295 8.05 19.46 10.92C20.38 10.42 21.5 9.5 22 8.5C22 11.5 20.6 13.4 19.2 14.1C18.1 16.95 15.07 19 11.5 19C6.80558 19 3 16.5376 3 13.5Z" stroke="#2dd4bf" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.5" cy="12" r="1.2" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-name" data-en="SUJING WANXIANG">溯鲸万象</span>
+          <span class="brand-sub">WhaleTrace Research Systems</span>
+        </div>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#capabilities" data-en="Capabilities">核心业务</a></li>
+          <li><a href="#extensions" data-en="Research Support">科研延伸</a></li>
+          <li><a href="#cases" data-en="Case Library">客户案例</a></li>
+          <li><a href="#about" data-en="Team & Pedigree">关于我们</a></li>
+          <li><a href="#contact" data-en="Contact">联系咨询</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle-btn" class="lang-switch" onclick="toggleLanguage()">EN / 中文</button>
+        <a href="#contact" class="btn btn-primary btn-sm" data-en="Start a Project →">咨询需求 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span data-en="UNIVERSITIES · RESEARCH LABS · INDEPENDENT BUILDERS">高校 · 科研团队 · 个人开发者</span>
+          </div>
+
+          <h1 class="hero-title" data-en="Turn Research Ideas into <span class='text-gradient'>Production-Ready Systems</span>">
+            让研究中的想法，<br />
+            落地成<span class="text-gradient">可用的系统</span>
+          </h1>
+
+          <p class="hero-lead" data-en="Based in Haidian, Beijing, Sujing Wanxiang is an engineering studio bridging academic research and industrial software. We build data platforms, interactive scientific visualizations, numerical simulation workbenches, and full-stack integrations—defining crystal-clear scope and deliverables before writing a line of code.">
+            溯鲸万象是位于北京海淀的软件与科研工具研发工作室，面向高校课题组与个人客户承接<strong>数据管理、交互可视化、模型仿真与系统集成</strong>等开发需求，同步支持软著申请、第三方软件鉴定与成果转化。先把需求边界与交付物说清楚，再把系统做出来。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary" data-en="Scope Your Requirement →">立即评估需求 →</a>
+            <a href="#capabilities" class="btn btn-secondary" data-en="Explore Workbench">查看核心业务</a>
+            <button type="button" class="btn btn-secondary" onclick="copyText('hello@sujingwanxiang.com', '工作室邮箱')">
+              hello@sujingwanxiang.com
+            </button>
+          </div>
+
+          <div class="hero-meta-tags">
+            <span class="meta-chip"><strong>工程团队</strong> 字节 · 百度 · 蚂蚁 · 快手</span>
+            <span class="meta-chip"><strong>科研顾问</strong> 985 与 QS 前 20 硕博</span>
+            <span class="meta-chip"><strong>立足海淀</strong> 支持线下当面沟通与全国远程交付</span>
+          </div>
+        </div>
+
+        <!-- Right Visual: Bathymetric Whale Contour & System Telemetry -->
+        <div class="hero-visual-card" aria-label="鲸形等深线与科研工程流水线示意">
+          <div class="visual-window-bar">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-title">whaletrace://research-to-system.studio</span>
+            <span class="window-status">DETERMINISTIC DELIVERY</span>
+          </div>
+
+          <div class="whale-stage">
+            <div class="stage-floating-badge stage-badge-tl">BATHYMETRIC CONTOUR · 鲸形等深线</div>
+            <svg class="whale-svg" viewBox="0 0 520 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="溯鲸万象鲸形等深线视觉图">
+              <defs>
+                <linearGradient id="whaleStroke" x1="0" y1="0" x2="520" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.9"/>
+                  <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#818cf8" stop-opacity="0.6"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Bathymetric Rings -->
+              <path d="M52 122C52 68 134 32 238 34C328 36 392 68 426 102C448 92 478 72 494 50C495 86 476 112 452 125C474 139 492 162 496 188C474 170 448 153 424 144C382 178 316 198 236 198C130 198 52 168 52 122Z" stroke="url(#whaleStroke)" stroke-width="1.6"/>
+              <path class="contour-path" d="M74 122C74 79 144 48 236 50C314 52 374 79 406 108C426 100 450 86 466 68C464 96 449 114 430 124C448 135 462 152 466 172C448 158 426 144 405 137C368 166 308 182 236 182C142 182 74 158 74 122Z" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1.2"/>
+              <path d="M98 122C98 89 156 64 234 66C300 68 352 90 382 114C352 146 298 166 234 166C156 166 98 148 98 122Z" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1"/>
+              <ellipse cx="226" cy="116" rx="104" ry="34" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>
+              <ellipse cx="218" cy="116" rx="64" ry="20" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1"/>
+              <!-- Coordinate Crosshairs & Nodes -->
+              <line x1="36" y1="116" x2="486" y2="116" stroke="#94a3b8" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+              <line x1="226" y1="22" x2="226" y2="208" stroke="#94a3b8" stroke-opacity="0.16" stroke-dasharray="3 5"/>
+              <circle cx="118" cy="112" r="4" fill="#2dd4bf"/>
+              <circle cx="118" cy="112" r="9" stroke="#2dd4bf" stroke-opacity="0.45"/>
+              <circle cx="226" cy="116" r="3.5" fill="#38bdf8"/>
+              <circle cx="332" cy="108" r="3.5" fill="#818cf8"/>
+            </svg>
+            <div class="stage-floating-badge stage-badge-br">DATA → VIZ → SIM → SYSTEM</div>
+          </div>
+
+          <div class="pipeline-mini-grid">
+            <div class="pipeline-node">
+              <span class="node-step">01 / DATA</span>
+              <div class="node-name">数据管理</div>
+              <div class="node-desc">结构化资产与检索</div>
+            </div>
+            <div class="pipeline-node">
+              <span class="node-step">02 / VIZ</span>
+              <div class="node-name">科学可视化</div>
+              <div class="node-desc">交互看板与论文图</div>
+            </div>
+            <div class="pipeline-node">
+              <span class="node-step">03 / SIM</span>
+              <div class="node-name">模型仿真</div>
+              <div class="node-desc">参数调度与场云图</div>
+            </div>
+            <div class="pipeline-node">
+              <span class="node-step">04 / SYS</span>
+              <div class="node-name">系统集成</div>
+              <div class="node-desc">软硬件与多端打通</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Provenance Strip -->
+    <section class="metrics-section" aria-label="核心背书与团队实力">
+      <div class="container">
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <div class="metric-value">10 年+</div>
+            <div class="metric-label" data-en="Big-Tech Engineering">一线大厂软件研发经验</div>
+            <div class="metric-note" data-en="ByteDance · Baidu · Ant · Kuaishou">工程团队来自字节、百度、蚂蚁、快手</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">985 · QS20</div>
+            <div class="metric-label" data-en="10+ Yrs Research Advisory">10 年科研顾问团队经验</div>
+            <div class="metric-note" data-en="PhD/MSc Advisors from Top Universities">名校硕博领衔，深谙课题与学术规范</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">多项</div>
+            <div class="metric-label" data-en="National Research Grants">国家课题项目交付经历</div>
+            <div class="metric-note" data-en="Data, Viz, Simulation & Appraisal">覆盖数据、仿真、鉴定与软著全链路</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">2,519+</div>
+            <div class="metric-label" data-en="Community Likes & Saves">小红书赞与收藏口碑</div>
+            <div class="metric-note" data-en="Official Account @JinhuiAI">官方账号 @京慧智能 公开实测积累</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">北京 · 海淀</div>
+            <div class="metric-label" data-en="Haidian, Beijing Hub">高校核心区驻地工作室</div>
+            <div class="metric-note" data-en="On-site & Remote Engineering">便于当面沟通需求，同步支持全国远程</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Interactive Workbench -->
+    <section id="capabilities" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CORE ENGINEERING CAPABILITIES</span>
+          <h2 class="section-title" data-en="Four Core Domains, Covering Data to Full Systems">四个核心方向，覆盖从实验数据到完整系统</h2>
+          <p class="section-desc" data-en="Click any domain on the left to inspect applicable research scenarios, concrete engineering deliverables, and architecture specifications.">
+            面向高校科研团队与个人客户，我们把可承接的开发方向、适用场景与交付内容写在前面。点击左侧模块即可切换查看交付规格。
+          </p>
+        </div>
+
+        <div class="workbench-layout">
+          <div class="service-tabs" role="tablist" aria-label="四大业务方向切换">
+            <button type="button" class="service-tab-btn active" data-tab="data">
+              <div class="tab-head">
+                <span class="tab-index">01 / DATA MANAGEMENT</span>
+                <span class="tab-badge">Database · Schema · Search</span>
+              </div>
+              <div class="tab-title">数据管理 · 实验数据资产化</div>
+              <div class="tab-summary">把分散的实验记录与样本表格，变成可校验、可检索、可复用的结构化数据资产。</div>
+            </button>
+
+            <button type="button" class="service-tab-btn" data-tab="viz">
+              <div class="tab-head">
+                <span class="tab-index">02 / SCIENTIFIC VISUALIZATION</span>
+                <span class="tab-badge">Dashboard · Cohort · Plot</span>
+              </div>
+              <div class="tab-title">可视化 · 科研指标与交互视图</div>
+              <div class="tab-summary">让多批次实验指标、统计分布与论文图表，变成可按周期与组别交互对比的分析看板。</div>
+            </button>
+
+            <button type="button" class="service-tab-btn" data-tab="sim">
+              <div class="tab-head">
+                <span class="tab-index">03 / MODEL SIMULATION</span>
+                <span class="tab-badge">Solver · Mesh · Contour</span>
+              </div>
+              <div class="tab-title">模型仿真 · 参数计算与结果云图</div>
+              <div class="tab-summary">把模型前处理参数、批量计算任务与物理场截面/结果云图放进同一个现代化工作界面。</div>
+            </button>
+
+            <button type="button" class="service-tab-btn" data-tab="integration">
+              <div class="tab-head">
+                <span class="tab-index">04 / SYSTEM INTEGRATION</span>
+                <span class="tab-badge">API · Pipeline · Portal</span>
+              </div>
+              <div class="tab-title">系统集成 · 软硬件与多端流程打通</div>
+              <div class="tab-summary">把实验设备导出、算法脚本与既有管理系统连接成一条自动化、零手工搬运的顺畅流程。</div>
+            </button>
+          </div>
+
+          <!-- Dynamic Live Workbench Preview -->
+          <div class="workbench-preview" aria-live="polite">
+            <div>
+              <div class="preview-top">
+                <div>
+                  <div class="preview-kicker" id="wb-kicker">01 / DATA ASSET & GOVERNANCE ENGINE</div>
+                  <h3 class="preview-heading" id="wb-title">科研数据资产管理与结构化检索平台</h3>
+                </div>
+                <span class="window-status">PRODUCTION SPEC</span>
+              </div>
+
+              <p class="preview-body-desc" id="wb-desc"></p>
+
+              <div class="preview-columns">
+                <div class="preview-box">
+                  <h4>适用科研与工程场景</h4>
+                  <ul class="preview-list" id="wb-scenarios"></ul>
+                </div>
+                <div class="preview-box">
+                  <h4>标准交付产物清单</h4>
+                  <ul class="preview-list" id="wb-deliverables"></ul>
+                </div>
+              </div>
+
+              <div class="mock-ui-console" id="wb-console" aria-label="系统交付规格探针"></div>
+            </div>
+
+            <div class="preview-footer">
+              <div class="tech-stack-pills" id="wb-stack"></div>
+              <button type="button" id="wb-consult-btn" class="btn btn-primary btn-sm">咨询该方向 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extended Research Services & Audience Tracks -->
+    <section id="extensions" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">RESEARCH COMPLIANCE & TRANSLATION</span>
+          <h2 class="section-title" data-en="From Software Delivery to Research Milestones">从代码交付到课题结题：三项科研延伸支持</h2>
+          <p class="section-desc" data-en="Beyond software engineering, we assist research teams with software copyright filings, third-party appraisal documentation, and technology transfer demos.">
+            围绕高校课题结题、职称评定与成果落地，提供规范化的材料梳理、流程对接与演示系统支持。
+          </p>
+        </div>
+
+        <div class="tri-grid">
+          <div class="glass-card">
+            <div>
+              <div class="card-num">EXTENSION 01 · 知识产权</div>
+              <h3 class="card-title">软件著作权申请支持</h3>
+              <p class="card-text">
+                协助整理软件著作权登记所需的源代码文档、系统架构图与操作说明书材料，按登记规范梳理申请流程与材料清单，大幅减少补正与反复修改。
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prefillConsultation('软著申请')">咨询软著支持 →</button>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div>
+              <div class="card-num">EXTENSION 02 · 课题结题验收</div>
+              <h3 class="card-title">软件第三方鉴定协助</h3>
+              <p class="card-text">
+                根据国家及省部级课题结题鉴定要求，协助准备需求规格说明、测试大纲、软件文档与测试报告清单，并对接具备资质的第三方测评鉴定流程。
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prefillConsultation('软件第三方鉴定')">咨询第三方鉴定 →</button>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div>
+              <div class="card-num">EXTENSION 03 · 产业化落地</div>
+              <h3 class="card-title">科研成果转化与演示包装</h3>
+              <p class="card-text">
+                把实验室内部的科研算法与原型程序整理为面向产业应用的高交互演示系统、技术方案白皮书与汇报材料，协助梳理成果转化落地路径。
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prefillConsultation('成果转化')">咨询成果转化 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Customer Tracks -->
+        <div class="dual-tracks">
+          <div class="track-card">
+            <span class="track-badge">TRACK A · 高校教师 / 课题组 / 硕博与本科学生</span>
+            <h3 class="card-title">高校课题与科研场景协作</h3>
+            <p class="card-text">
+              覆盖纵向/横向课题相关的数据管理、可视化与仿真工具开发；论文与实验数据的整理、分析与交互展示；以及学生课程设计、毕业设计中的软件系统实现指导。
+            </p>
+            <ul class="preview-list" style="margin-bottom: 20px;">
+              <li>支持按课题阶段里程碑拆分交付，提供规范技术文档</li>
+              <li>顾问团队（985/QS20硕博）协助对齐学术术语与实验逻辑</li>
+              <li>支持先明确课题背景、现有数据与时间节点，快速出具可行性评估</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm" onclick="prefillConsultation('高校科研项目')">发起科研项目咨询 →</button>
+          </div>
+
+          <div class="track-card">
+            <span class="track-badge">TRACK B · 独立研究者 / 创业者 / 个人开发者</span>
+            <h3 class="card-title">个人项目与定制工具开发</h3>
+            <p class="card-text">
+              覆盖个人创新项目的小程序、Web 网站或跨平台桌面工具开发；数据处理脚本、爬虫采集与自动化流水线；以及既有软件系统的功能补充、重构与疑难问题排查。
+            </p>
+            <ul class="preview-list" style="margin-bottom: 20px;">
+              <li>无需撰写冗长需求文档，提供使用场景与参考样式即可快速对齐</li>
+              <li>一线大厂工程师直接编码交付，代码结构清晰、易于后续维护</li>
+              <li>交付完整源码与一键运行环境，绝不绑定黑盒依赖</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm" onclick="prefillConsultation('个人软件开发')">发起个人项目咨询 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Explorer -->
+    <section id="cases" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">DELIVERY ARCHETYPES & CASE LIBRARY</span>
+          <h2 class="section-title" data-en="Representative Delivery Archetypes">用典型交付样例，说明我们能交付什么</h2>
+          <p class="section-desc">
+            以下案例为代表性交付形态示例（用于直观说明各方向的系统架构与交付边界，保护客户隐私不展示涉密课题真实名称）。点击分类标签可快速筛选：
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="案例分类筛选">
+          <button type="button" class="filter-chip active" data-filter="all">全部方向 (6)</button>
+          <button type="button" class="filter-chip" data-filter="data">数据管理</button>
+          <button type="button" class="filter-chip" data-filter="viz">科学可视化</button>
+          <button type="button" class="filter-chip" data-filter="sim">模型仿真</button>
+          <button type="button" class="filter-chip" data-filter="integration">系统集成</button>
+          <button type="button" class="filter-chip" data-filter="other">软著与鉴定</button>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card" data-category="data">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">数据管理</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某高校科研团队</div>
+              <h3 class="case-title">实验数据管理与结构化检索平台</h3>
+              <p class="case-desc">
+                把原本分散在数十个课题组成员本地表格中的实验记录统一整理为结构化关系数据库，支持严格字段类型校验、多维条件组合检索与实验子集一键导出。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">Schema 校验</span>
+              <span class="deliverable-tag">多维条件检索</span>
+              <span class="deliverable-tag">批量导入导出</span>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="viz">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">科学可视化</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某高校课题组</div>
+              <h3 class="case-title">多批次科研指标交互式可视化看板</h3>
+              <p class="case-desc">
+                将多批次实验指标与统计评测结果汇总为高精度交互式图表看板，支持按实验周期、参数组别与评测集动态对比变化趋势，直接支撑组会分析与结题汇报。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">趋势对照视图</span>
+              <span class="deliverable-tag">响应式大屏看板</span>
+              <span class="deliverable-tag">高清图表导出</span>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="sim">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">模型仿真</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某高校研究团队</div>
+              <h3 class="case-title">物理场仿真参数调度与结果对比工作台</h3>
+              <p class="case-desc">
+                将复杂的数值仿真参数配置、后台异步计算任务与二维/三维结果截面云图集成在同一图形界面，支持多组参数方案同屏对照与残差分析。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">参数配置器</span>
+              <span class="deliverable-tag">计算任务队列</span>
+              <span class="deliverable-tag">物理场截面云图</span>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="integration">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">系统集成</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某高校重点实验室</div>
+              <h3 class="case-title">实验仪器导出与样本分析多系统数据流集成</h3>
+              <p class="case-desc">
+                打通实验设备自动导出文件、样本台账管理系统与下游 Python 分析工具链之间的数据流转，通过标准化接口消除人工拷贝与格式转换错误。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">仪器数据自动解析</span>
+              <span class="deliverable-tag">跨系统 API 联调</span>
+              <span class="deliverable-tag">容器化部署</span>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="other">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">延伸服务 · 软著</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某个人开发者客户</div>
+              <h3 class="case-title">软件著作权登记材料结构化梳理与辅助</h3>
+              <p class="case-desc">
+                按照中国版权保护中心软件著作权登记规范，协助整理核心源代码文档格式、系统功能架构图与用户操作说明书结构，显著减少材料补正与反复修改。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">源码文档规范化</span>
+              <span class="deliverable-tag">图文操作说明书</span>
+              <span class="deliverable-tag">申报材料清单</span>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="other">
+            <div>
+              <div class="case-meta-top">
+                <span class="case-cat-tag">延伸服务 · 鉴定</span>
+                <span class="case-demo-badge">ARCHETYPE · 示例</span>
+              </div>
+              <div class="case-client">某高校课题团队</div>
+              <h3 class="case-title">课题结题第三方软件鉴定材料清单与测试梳理</h3>
+              <p class="case-desc">
+                对照课题任务书指标与第三方软件测评要求，将鉴定所需的软件设计文档、功能测试说明与运行截图整理为标准化核对清单，保障结题验收顺利通过。
+              </p>
+            </div>
+            <div class="case-deliverables">
+              <span class="deliverable-tag">鉴定文档清单</span>
+              <span class="deliverable-tag">测试用例与说明</span>
+              <span class="deliverable-tag">结题指标对齐</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us & Deterministic Delivery Protocol -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ABOUT SUJING WANXIANG · 团队基因与协作准则</span>
+          <h2 class="section-title" data-en="Understand Research Rigor. Deliver Industrial Engineering.">既懂科研逻辑，也懂工业级工程交付</h2>
+          <p class="section-desc">
+            溯鲸万象由一线互联网大厂工程团队与顶尖高校科研顾问团队联合组成。我们坚持「先把需求、边界与交付物说清楚，再动手把系统做出来」。
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="pedigree-card">
+            <span class="section-tag">ENGINEERING LINE · 工程研发线</span>
+            <h3 class="card-title" style="margin-top: 6px;">10 年一线大厂架构与全栈工程经验</h3>
+            <p class="card-text">
+              核心工程团队成员来自国内头部科技企业，由资深系统架构师、全栈工程师与算法研究员组成，精通高可靠数据管线、高性能 Web 可视化与复杂系统集成。
+            </p>
+            <div class="company-badges">
+              <span class="company-pill">字节跳动 ByteDance</span>
+              <span class="company-pill">百度 Baidu</span>
+              <span class="company-pill">蚂蚁集团 Ant Group</span>
+              <span class="company-pill">快手 Kuaishou</span>
+            </div>
+            <p class="metric-note">负责：系统架构设计、前后端编码实现、高并发数据处理、自动化测试与容器化部署交付。</p>
+          </div>
+
+          <div class="pedigree-card">
+            <span class="section-tag">RESEARCH ADVISORY LINE · 科研顾问线</span>
+            <h3 class="card-title" style="margin-top: 6px;">10 年顶尖高校课题与科研协作经验</h3>
+            <p class="card-text">
+              顾问团队由 985 高校与 QS 世界排名前 20 院校硕博组成，承担并参与过多项国家级、省部级科研课题项目，深知科研人员在实验数据、论文图表与结题验收中的真实痛点。
+            </p>
+            <div class="company-badges">
+              <span class="company-pill">国内顶尖 985 高校</span>
+              <span class="company-pill">QS World Top 20 院校</span>
+              <span class="company-pill">多项国家课题经历</span>
+              <span class="company-pill">小红书 @京慧智能 (2519+ 赞藏)</span>
+            </div>
+            <p class="metric-note">负责：学科需求转译、实验与仿真逻辑对齐、论文/结题汇报视图设计、软著与鉴定材料把关。</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Delivery Process -->
+        <div class="process-steps" aria-label="四步确定性交付流程">
+          <div class="step-card">
+            <div class="step-no">STEP 01 · 需求对齐</div>
+            <div class="step-title">评估可行性与边界</div>
+            <div class="step-text">沟通课题或个人项目背景、现有数据格式与期望交付时间，给出清晰的技术方案与边界清单。</div>
+          </div>
+          <div class="step-card">
+            <div class="step-no">STEP 02 · 契约锁定</div>
+            <div class="step-title">原型与数据结构确认</div>
+            <div class="step-text">在正式大规模编码前，先对齐界面交互结构、数据表字段与核心计算流程，避免返工。</div>
+          </div>
+          <div class="step-card">
+            <div class="step-no">STEP 03 · 透明迭代</div>
+            <div class="step-title">阶段演示与实测验证</div>
+            <div class="step-text">提供可在线预览或本地运行的里程碑版本，用真实实验数据检验检索、图表与仿真效果。</div>
+          </div>
+          <div class="step-card">
+            <div class="step-no">STEP 04 · 完整交付</div>
+            <div class="step-title">源码、部署与结题配套</div>
+            <div class="step-text">交付全部源代码、一键部署环境与使用说明文档，并按需配套软著申请与第三方鉴定材料。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Interactive Requirement Scope Builder -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">START A CONVERSATION · 开始合作</span>
+          <h2 class="section-title" data-en="Have a Research Idea or Requirement Spec?">有一个想法，或一份现成的需求？</h2>
+          <p class="section-desc">
+            把需求场景、期望功能与时间安排告诉我们，我们会先评估可行性与实现路径，再给出下一步建议。
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="form-card">
+            <h3 class="card-title">在线生成结构化需求咨询单</h3>
+            <p class="card-text">
+              填写下方信息后，系统将自动为您生成规范的《项目需求简报》，支持一键复制或直接唤起邮件客户端发送至工作室邮箱（纯前端本地生成，不收集或持久化任何隐私数据）。
+            </p>
+
+            <form id="project-brief-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="req-name">姓名 / 称呼 *</label>
+                  <input type="text" id="req-name" class="form-control" placeholder="例如：张老师 / 李同学" required />
+                </div>
+                <div class="form-group">
+                  <label for="req-contact">联系方式（微信 / 邮箱 / 电话）*</label>
+                  <input type="text" id="req-contact" class="form-control" placeholder="便于我们回复评估结果" required />
+                </div>
+                <div class="form-group">
+                  <label for="req-org">学校 / 课题组 / 单位（选填）</label>
+                  <input type="text" id="req-org" class="form-control" placeholder="例如：某高校课题组 / 个人项目" />
+                </div>
+                <div class="form-group">
+                  <label for="req-type">需求类型 *</label>
+                  <select id="req-type" class="form-control" required>
+                    <option value="高校科研项目">高校科研项目（数据 / 可视化 / 仿真 / 集成）</option>
+                    <option value="个人软件开发">个人软件开发（Web / 小程序 / 桌面 / 脚本）</option>
+                    <option value="软著申请">软件著作权申请辅助</option>
+                    <option value="软件第三方鉴定">课题结题 · 软件第三方鉴定协助</option>
+                    <option value="成果转化">科研成果转化与演示系统包装</option>
+                    <option value="其他">其他定制开发需求</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="req-budget">预算范围参考</label>
+                  <select id="req-budget" class="form-control">
+                    <option value="暂不确定（需先评估工作量）">暂不确定（希望先评估实现方案与工作量）</option>
+                    <option value="1 万元以内">1 万元以内</option>
+                    <option value="1–5 万元">1–5 万元</option>
+                    <option value="5–10 万元">5–10 万元</option>
+                    <option value="10 万元以上">10 万元以上</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="req-desc">需求描述（场景、期望核心功能、交付时间节点）*</label>
+                  <textarea id="req-desc" class="form-control" placeholder="请简要说明：&#10;1. 需求来自课题、课程还是个人项目，目前已有的数据或代码情况；&#10;2. 希望实现的核心功能与参考样式；&#10;3. 期望的交付时间与阶段安排。" required></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">生成需求简报并复制 →</button>
+                <a href="mailto:hello@sujingwanxiang.com" class="btn btn-secondary">直接发送邮件</a>
+              </div>
+
+              <div id="brief-result-box" class="brief-result-box">
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--accent-teal);">
+                  ✓ 需求简报已生成并复制到剪贴板，您可以直接粘贴发送或点击下方按钮打开邮件：
+                </div>
+                <pre id="brief-output-pre" class="brief-pre"></pre>
+                <div class="form-actions">
+                  <a id="brief-mailto-link" href="mailto:hello@sujingwanxiang.com" class="btn btn-primary btn-sm">使用邮件客户端发送 →</a>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('brief-output-pre').textContent, '需求简报')">再次复制全文</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-side-card">
+            <div>
+              <span class="section-tag">DIRECT CONTACT · 直接联系</span>
+              <h3 class="card-title" style="margin-top: 6px;">把现有材料发给我们</h3>
+              <p class="card-text">
+                如果不确定如何拆分功能，可以直接把课题申报书片段、实验数据样表、草图或问题描述发送到工作室邮箱，我们会结合实际情况给出可行性建议。
+              </p>
+
+              <div class="email-box">
+                <a href="mailto:hello@sujingwanxiang.com" class="email-addr">hello@sujingwanxiang.com</a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('hello@sujingwanxiang.com', '邮箱地址')">复制邮箱</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 0.92rem; margin-bottom: 12px; color: var(--text-primary);">咨询时建议包含这三件事：</h4>
+              <ul class="preview-list">
+                <li><strong>01 需求场景：</strong>说明来自课题、课程还是个人项目，以及已有的数据或算法工具。</li>
+                <li><strong>02 期望功能：</strong>列出核心功能点与使用方式，如有参考论文图或界面可一并附上。</li>
+                <li><strong>03 时间要求：</strong>告知期望的中期检查、结题或上线时间，便于评估排期节奏。</li>
+              </ul>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; font-size: 0.84rem; color: var(--text-secondary);">
+              <div><strong>工作室驻地：</strong>北京市海淀区（支持高校当面沟通与全国远程协作）</div>
+              <div style="margin-top: 4px;"><strong>小红书技术号：</strong>@京慧智能（累计 2,519+ 赞与收藏）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom: 10px;">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M3 13.5C3 9.35786 6.80558 6 11.5 6C15.17 6 18.295 8.05 19.46 10.92C20.38 10.42 21.5 9.5 22 8.5C22 11.5 20.6 13.4 19.2 14.1C18.1 16.95 15.07 19 11.5 19C6.80558 19 3 16.5376 3 13.5Z" stroke="#2dd4bf" stroke-width="1.75"/>
+              </svg>
+            </div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">溯鲸万象</span>
+              <span class="brand-sub">SUJING WANXIANG STUDIO</span>
+            </div>
+          </div>
+          <p style="max-width: 340px;">
+            面向高校科研团队与个人的软件研发工作室，承接数据管理、科学可视化、模型仿真、系统集成及软著、第三方鉴定与成果转化服务。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>核心业务</h4>
+          <ul class="footer-links">
+            <li><a href="#capabilities" onclick="selectWorkbenchTab('data')">01 数据管理平台</a></li>
+            <li><a href="#capabilities" onclick="selectWorkbenchTab('viz')">02 科研可视化看板</a></li>
+            <li><a href="#capabilities" onclick="selectWorkbenchTab('sim')">03 数值与物理场仿真</a></li>
+            <li><a href="#capabilities" onclick="selectWorkbenchTab('integration')">04 多系统数据流集成</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>科研延伸与案例</h4>
+          <ul class="footer-links">
+            <li><a href="#extensions">软件著作权申请支持</a></li>
+            <li><a href="#extensions">课题第三方软件鉴定</a></li>
+            <li><a href="#extensions">科研成果转化包装</a></li>
+            <li><a href="#cases">典型交付案例库</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>联系方式</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@sujingwanxiang.com">hello@sujingwanxiang.com</a></li>
+            <li><span>北京市海淀区 · 支持线下与远程协作</span></li>
+            <li><span>小红书：@京慧智能</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 溯鲸万象 (Sujing Wanxiang) · 面向高校与个人的软件开发工作室</span>
+        <span>案例内容为典型交付形态示例 · 纯静态安全架构</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="site-toast" class="toast-msg" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
