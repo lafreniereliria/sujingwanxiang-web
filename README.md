@@ -25,3 +25,7 @@ python3 -m http.server 8080
 ```bash
 ./deploy.sh root@47.105.98.170
 ```
+
+## 3D 打印建模共建文档库
+
+本仓库新增 [`3d-print-playbook/`](./3d-print-playbook/README.md) 目录，面向工作室与合作朋友共建 **Bambu Lab X2D 3D 打印设计与制造规范**——协作者可依据其中的设备包络、DFM 准则、实打公差基线与 `AGENTS.md`（AI Agent 建模规范）完成建模并提交交付包，由工作室 X2D 统一试打验证与切片交付。
