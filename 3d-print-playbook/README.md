@@ -34,6 +34,7 @@
 | [`01-设计建模与DFM规范.md`](./01-设计建模与DFM规范.md) | 所有设计者 | 拓竹 X2D 硬件包络、0.4mm 双喷嘴特性、结构设计 DFM 准则、12 项门禁清单 |
 | [`02-X2D实打公差基线与踩坑台账.md`](./02-X2D实打公差基线与踩坑台账.md) | 设计者 + 打印方（**共同维护**） | X2D 实打公差表、现役耗材颜色清单、踩坑经验沉淀与版本演进日志 |
 | [`03-PrintLab与切片交付协议.md`](./03-PrintLab与切片交付协议.md) | 设计者 + 打印方 | 项目提交目录规范、文件命名、多色分件原则、Bambu Studio 切片与避坑指南 |
+| [`04-X2D全谱系耗材选型速查表.md`](./04-X2D全谱系耗材选型速查表.md) | 所有设计者 | 基于官方 X2D 适配库的 6 大梯队耗材特性、一句话选料速查、AMS 与左右喷嘴兼容对照（[配套 2 页 A4 PDF 清单](./04-X2D全谱系耗材选型清单.pdf)） |
 | [`templates/project-brief.template.md`](./templates/project-brief.template.md) | 设计者 | 开新项目 / 提交打印申请时的《需求与打印任务单》模板 |
 | [`templates/print-feedback.template.md`](./templates/print-feedback.template.md) | 打印方 | 每次打样后回传的《首打验收与公差实测回执》模板 |
 
