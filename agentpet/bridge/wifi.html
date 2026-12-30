@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AgentPet · 无线连接</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f4f2eb;color:#233731;font:15px/1.6 system-ui,sans-serif}
+main{width:min(92vw,460px);margin:32px auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 4px}
+header{font-weight:700}a{color:#17634f;text-underline-offset:3px}
+article{padding:clamp(20px,6vw,32px);border-radius:24px;border:1px solid #dfdfd3;background:#fffefa;box-shadow:0 15px 35px #263c310d}
+h1{font-size:25px;margin:0 0 5px;line-height:1.4}
+p,small,details,footer{font-size:13px;color:#54655d}
+p{margin:4px 0 20px}
+#state{padding:5px 11px;border-radius:30px;background:#f6e6cd;color:#85521d;font-size:13px}
+#state.ok{background:#dcefe5;color:#17634f}
+label{font-weight:600;display:block;margin:14px 0 5px}
+input,button{display:block;font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:1px solid #cbd5cc;background:#fff;color:inherit}
+input:focus-visible{outline:2px solid #17634f}button{margin:20px 0 10px;font-weight:650;color:white;background:#17634f;border:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}details{margin:12px 0}summary{cursor:pointer}
+#result{display:block;color:#885622}small{display:block}
+[hidden]{display:none!important}
+.line,.network{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.line b{font-size:14px}
+.text{background:none;color:#17634f;width:auto;margin:0;padding:7px 0;font-size:13px}
+#list{max-height:215px;overflow:auto;border:1px solid #dce2d9;border-radius:15px;margin:5px 0}
+.network{width:100%;padding:11px 12px;text-align:left;background:none;margin:0;border-radius:0;color:inherit;font-weight:500}
+.network+.network{border-top:1px solid #e6e9e2}
+.network[aria-pressed=true],.network:not(:disabled):hover{background:#e5f2e9;color:#15593e}
+.network span{overflow-wrap:anywhere;white-space:pre-wrap;flex:1;min-width:0}
+.network small{font-size:11px;white-space:nowrap}
+.network i{display:flex;align-items:end;gap:2px;height:15px}
+.network em{width:3px;background:#cdd6cf;border-radius:1px}
+.network em.on{background:#217457}
+#notice{margin:6px 0 0}
+#choice{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
+#save{margin-top:14px}
+</style>
+<main>
+<header>AgentPet <span id="state">检查连接…</span></header>
+<article>
+<h1 id="title">连接 Wi-Fi</h1>
+<p id="hint">首次设置请保留 USB 数据线。选择与 Mac 能互相访问的 2.4 GHz 网络。</p>
+<form id="form" autocomplete="off" method="post">
+  <div class="line"><b>附近的网络 · 2.4 GHz</b><button class="text" id="scan" type="button">重新扫描</button></div>
+  <small id="notice" role="status">等待桌宠连接…</small>
+  <div id="list" role="group" aria-label="可用 Wi-Fi" hidden></div>
+  <button class="text" id="manual" type="button">手动输入或连接隐藏网络</button>
+  <div id="custom" hidden>
+    <label for="ssid">网络名称</label>
+    <input id="ssid" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="区分大小写">
+  </div>
+  <div class="line"><label id="choice" for="password">Wi-Fi 密码</label><button type="button" id="show" class="text">显示</button></div>
+  <input id="password" type="password" required maxlength="63" autocomplete="new-password" placeholder="请先选择网络">
+  <details id="advanced"><summary>指定电脑局域网地址（非 Mac 请填写）</summary>
+    <label for="ip">备用 IPv4</label><input id="ip" placeholder="Mac 可留空，否则填电脑 IPv4" inputmode="decimal" maxlength="15">
+  </details>
+  <button id="save" disabled>配对并连接</button>
+  <small id="result" role="status"></small>
+</form>
+<small id="note">仅支持个人密码网络。密码不会写入 Mac 配置或上传云端，桌宠会保存连接信息。</small>
+</article>
+<footer><span id="info">USB 配对 · Wi-Fi 自动重连</span><a href="/music">音乐播放器 →</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let submitted=0, sending=false, scanning=false, attempted=false, live=false, ready=false, manual=false;
+let selected='', networks=[], lastVia='offline';
+const bytes=s=>new TextEncoder().encode(s).length;
+function controls(){
+  const busy=sending || submitted>0 || scanning;
+  const name=manual?$('ssid').value:selected;
+  $('scan').disabled=busy || !ready;
+  $('manual').disabled=busy;
+  $('save').disabled=busy || !ready || !name || bytes(name)>32 ||
+    bytes($('password').value)<8 || bytes($('password').value)>63;
+  $('save').textContent=sending?'正在提交…':submitted?'等待桌宠重连…':live?'切换并连接':'配对并连接';
+  $('advanced').hidden=live;
+  $('password').disabled=(!selected && !manual) || sending || !!submitted;
+  $('password').placeholder=manual || selected?'输入 Wi-Fi 密码':'请先选择网络';
+}
+async function post(path,fields){
+  const r=await fetch('/api/wifi'+path,{method:'POST',headers:{'Content-Type':'application/json','X-AgentPet':'wifi'},
+    body:JSON.stringify(fields)});
+  const data=await r.json();
+  if(!r.ok) throw Error(data.error || '操作失败');
+  return data;
+}
+function choose(name){
+  if(scanning || sending || submitted)return;
+  manual=!name; selected=name; $('custom').hidden=!manual;
+  $('password').value=''; $('password').type='password'; $('show').textContent='显示';
+  $('choice').textContent=manual?'Wi-Fi 密码':name+' 的密码';
+  $('result').textContent='';
+  for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.value===selected));
+  controls(); $(manual?'ssid':'password').focus();
+}
+function signalBars(rssi){
+  return rssi>=-55?4:rssi>=-67?3:rssi>=-78?2:1;
+}
+function signalText(rssi){
+  return ['','信号弱','信号一般','信号良好','信号强'][signalBars(rssi)];
+}
+function display(){
+  $('list').replaceChildren(); $('list').hidden=!networks.length;
+  for(const n of networks){
+    const b=document.createElement('button'), bars=document.createElement('i');
+    b.type='button'; b.className='network'; b.disabled=!n.supported; b.value=n.ssid;
+    b.setAttribute('aria-pressed',String(selected===n.ssid));
+    const strength=signalBars(n.rssi);
+    bars.setAttribute('aria-label',signalText(n.rssi)); bars.title=signalText(n.rssi);
+    for(let i=0;i<4;i++){
+      const bar=document.createElement('em');bar.style.height=(4+i*3)+'px';
+      if(i<strength)bar.className='on';bars.append(bar);
+    }
+    const name=document.createElement('span'),meta=document.createElement('small');
+    name.textContent=n.ssid;
+    meta.textContent=(n.current?'已连接 · ':'')+n.security+(n.supported?'':' · 不支持');
+    b.append(bars,name,meta); b.onclick=()=>choose(n.ssid); $('list').append(b);
+  }
+}
+async function scan(){
+  if(scanning || !ready || sending || submitted)return;
+  scanning=attempted=true; controls(); $('scan').textContent='扫描中…';
+  $('notice').textContent='桌宠正在扫描附近的网络…';
+  try{
+    networks=(await post('/scan',{})).networks;
+    display();
+    $('notice').textContent=networks.length?'选择网络，然后输入密码。':'没有发现网络，请重新扫描或手动输入。';
+  }catch(err){$('notice').textContent=err.message || '扫描失败，请重试';}
+  finally{scanning=false;$('scan').textContent='重新扫描';controls();}
+}
+$('scan').onclick=scan; $('manual').onclick=()=>choose('');
+$('show').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('show').textContent=show?'隐藏':'显示';};
+$('form').oninput=controls;
+async function refresh(){
+  try {
+    const s=await (await fetch('/api/wifi',{cache:'no-store'})).json();
+    live=s.via==='wifi' && s.wifi==='wss';
+    ready=s.ready && (live || s.via==='usb');
+    if(submitted && (Date.now()-submitted>26000 || (live && lastVia!=='wifi'))){
+      submitted=0;attempted=false;
+      $('result').textContent=live?'已恢复无线同步，请核对列表中的已连接网络。':'尚未收到无线回执，请检查密码和网络。';
+    }
+    lastVia=s.via;
+    $('state').textContent=live?'● Wi-Fi 同步中':s.via==='usb'?(s.wifi==='lan'?'● 已入网 · USB 同步':s.wifi==='joining'?'● 正在入网 · USB 同步':'● USB 已连接'):'等待桌宠';
+    $('state').classList.toggle('ok',live);
+    $('title').textContent=live?'无线网络':'连接 Wi-Fi';
+    $('hint').textContent=submitted?'正在等待桌宠重新连接，请保持供电。':
+      live?'当前通过加密 Wi-Fi 同步。切换网络前，请确保 Mac 也能连接到新网络。':
+      !s.ready?'无线服务未启动，请检查 Bridge。':
+      s.route==='no_ap'?'附近未找到已保存的网络。请检查路由器或热点是否已开启 2.4 GHz，或选择当前可用的网络。':
+      s.route==='auth'?'未完成网络认证。请核对安全模式和密码，或重试连接。':
+      s.route==='subnet'?'桌宠和 Mac 不在同一网段。请选择与 Mac 同一路由器的 2.4 GHz 主网络，避免访客网络。':
+      s.route==='unreachable'?'已入网，但尚未连上 Mac。请检查路由器是否隔离设备，并允许 Bridge 接收本地连接。':
+      s.wifi==='lan'?'已入网，正在寻找 Mac。请允许 Mac 防火墙的本地网络连接，确认没有设备隔离。':
+      s.wifi==='joining'?'正在连接路由器。长时间未连上时，请核对密码及 2.4 GHz 频段。':
+      '首次设置请保留 USB 数据线。选择与 Mac 能互相访问的 2.4 GHz 网络。';
+    $('info').textContent=(s.rssi?signalText(s.rssi):'USB 配对 · Wi-Fi 自动重连')+
+       (s.battery>=0?` · ${s.charging?'充电中 ':''}${s.battery}%`:'');
+    $('note').textContent=live?'切换时通过已配对的加密连接发送密码。断开后可通过 USB 恢复。':
+      '仅支持个人密码网络。密码不会写入 Mac 配置或上传云端，桌宠会保存连接信息。';
+    controls(); if(ready && !attempted && !manual)scan();
+  } catch { $('state').textContent='Bridge 离线';ready=false;controls(); }
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();if($('save').disabled)return; sending=true; controls();
+  try {
+    await post('',{ssid:manual?$('ssid').value:selected,password:$('password').value,ip:$('ip').value,wireless:live});
+    submitted=Date.now(); $('result').textContent='配置已发送，等待无线回执…';
+  } catch(err){$('result').textContent=err.message || '发送失败';}
+  finally { $('password').value=''; $('password').type='password';$('show').textContent='显示';sending=false;refresh(); }
+};
+controls(); refresh();setInterval(refresh,1500);
+</script>
+</html>

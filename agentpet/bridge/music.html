@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentPet · 小音箱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2eb;color:#233731;font:15px/1.55 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(92vw,510px);padding:30px 0}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 4px 15px;font-weight:700}
+#link{font-size:13px;color:#8d5234}
+#link.online{color:#20634c}
+article{background:#fffefa;border:1px solid #dfdfd3;border-radius:25px;padding:clamp(18px,5vw,34px);box-shadow:0 16px 40px #263c3110}
+.cover{height:172px;display:grid;place-items:center;background:#143e35;border-radius:16px;color:#ffd789;position:relative}
+.cover svg{width:132px;height:96px}
+.cover span{position:absolute;bottom:12px;left:16px;font:11px monospace;letter-spacing:2px}
+h1{font-size:23px;line-height:1.3;margin:22px 0 6px;overflow-wrap:anywhere}
+small,footer,p{font-size:13px;color:#62716b}
+#status{min-height:23px;display:block}
+progress{display:block;width:100%;height:6px;border:none;appearance:none;margin:22px 0 9px;border-radius:6px;overflow:hidden;background:#e9ece6;accent-color:#17634f}
+progress::-webkit-progress-bar{background:#e9ece6}
+progress::-webkit-progress-value{background:#17634f}
+.time{font:13px monospace;color:#54655d}
+button{border:0;border-radius:13px;font:600 15px system-ui;cursor:pointer;padding:14px;flex:1;min-width:0;background:#e8eee6;color:inherit}
+button:disabled{opacity:.43;cursor:default}
+button:not(:disabled):hover{filter:brightness(.95)}
+#play{background:#17634f;color:white;flex:1.7}
+.buttons{margin-top:20px;gap:8px}
+footer{border-top:1px solid #e9ebe5;margin-top:24px;padding-top:17px}
+#demo{background:none;padding:4px;flex:none;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+p{margin:16px 6px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>AgentPet · 小音箱 <span id="link">连接中…</span></header>
+  <article>
+    <div class="cover">
+      <svg viewBox="0 0 132 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <path d="M6 42v12m12-23v34m96-34v34m12-23v12"/>
+        <rect x="30" y="18" width="72" height="60" rx="25" fill="currentColor" stroke="none"/>
+        <path d="M54 41v10m24-10v10" stroke="#143e35" stroke-width="9"/>
+      </svg>
+      <span>32 KHZ · MONO</span>
+    </div>
+    <h1 id="title">选一首本地音乐</h1>
+    <small id="status" role="status">文件仅在本机解码，通过 Wi-Fi 或 USB 传到桌宠。</small>
+    <progress id="progress" value="0" max="1" aria-label="播放进度"></progress>
+    <div class="row time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+    <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac" hidden>
+    <div class="row buttons">
+      <button id="pick">选曲</button>
+      <button id="play" disabled>播放</button>
+      <button id="stop" disabled>停止</button>
+    </div>
+    <footer><span id="volume">在桌宠屏幕点 VOL 调音</span><button id="demo">载入试听旋律</button></footer>
+  </article>
+  <p><a href="/wifi">无线连接设置</a> · 建议单曲不超过 17 分钟。关闭网页后仍会播完当前曲目，点「停止」可结束播放并清除缓存。</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const rate = 32000;
+let busy = false, state = 'idle', revision = 0, message = '';
+const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
+async function post(action, body, name) {
+  const headers = {'X-AgentPet':'music'};
+  if(name) headers['X-Track'] = encodeURIComponent(name);
+  const r = await fetch('/api/music/' + action, {method:'POST', headers, body});
+  const data = await r.json();
+  if(!r.ok) throw Error(data.error || '操作失败');
+}
+function render(s) {
+  state = s.state;
+  $('link').textContent = s.online ? `● ${s.transport==='wifi'?'Wi-Fi':'USB'} 已连接` : '○ 桌宠未连接';
+  $('link').classList.toggle('online', s.online);
+  $('title').textContent = s.name || '选一首本地音乐';
+  $('status').textContent = message || s.error || ({
+    idle:'文件仅在本机解码，通过 Wi-Fi 或 USB 传到桌宠。', ready:'已载入，点击播放', playing:'正在通过桌宠播放',
+    paused:'已暂停', ended:'播放结束', error:'播放出错'
+  })[state];
+  $('duration').textContent = clock(s.duration);
+  $('elapsed').textContent = clock(s.position);
+  $('progress').value = s.duration ? s.position/s.duration : 0;
+  $('volume').textContent = s.online ? `桌宠音量 ${s.muted ? '静音' : s.volume+'%'} · 点屏幕 VOL 调节` : '请检查 Wi-Fi 或 USB 连接';
+  $('play').disabled = busy || !s.duration || (!s.online && state !== 'playing');
+  $('play').textContent = state === 'playing' ? '暂停' : state === 'paused' ? '继续' : state === 'ended' ? '重播' : '播放';
+  $('stop').disabled = busy || !s.duration;
+  $('pick').disabled = $('demo').disabled = busy;
+}
+async function refresh() {
+  if(busy) return;
+  const id = ++revision;
+  try {
+    const data = await (await fetch('/api/music',{cache:'no-store'})).json();
+    if(id === revision) render(data);
+  } catch {
+    if(id === revision) render({state:'idle',duration:0,position:0,error:'Mac Bridge 未启动'});
+  }
+}
+async function act(operation) {
+  if(busy) return;
+  busy = true; ++revision; message = '';
+  for(const btn of document.querySelectorAll('button')) btn.disabled = true;
+  try { await operation(); }
+  catch(e) { message = e.message; }
+  finally { busy = false; await refresh(); }
+}
+async function load(file) {
+  $('status').textContent = '正在本机解码…';
+  let samples, name;
+  if(file) {
+    if(file.size > 128*1024*1024) throw Error('请选择小于 128 MB 的文件');
+    const ctx = new OfflineAudioContext(1,1,rate);
+    const audio = await ctx.decodeAudioData(await file.arrayBuffer());
+    if(audio.duration > 1020) throw Error('请选择 17 分钟以内的音乐');
+    const channels = Array.from({length:audio.numberOfChannels},(_,n)=>audio.getChannelData(n));
+    samples = new Int16Array(audio.length);
+    for(let i=0;i<samples.length;i++){
+      let sum=0;
+      for(const c of channels) sum+=c[i];
+      const fade = Math.min(1,i/320,(samples.length-1-i)/320);
+      samples[i] = Math.round(32767*fade*Math.max(-1,Math.min(1,sum/channels.length)));
+    }
+    name = file.name;
+  } else {
+    name = 'AgentPet · 晨光试听';
+    const notes = [392,494,587,740,659,494,440,587,494,392];
+    samples = new Int16Array(notes.length*12800);
+    for(let i=0;i<samples.length;i++){
+      const t=(i%12800)/rate, phase = 2*Math.PI*notes[Math.floor(i/12800)]*t;
+      samples[i] = 4800*Math.min(1,t*80,(.4-t)*40)*Math.exp(-6*t)*(Math.sin(phase)+.18*Math.sin(2*phase));
+    }
+  }
+  await post('load',samples,name);
+}
+$('pick').onclick = ()=>$('file').click();
+$('file').onchange = e=>{ const file=e.target.files[0]; e.target.value=''; if(file) act(()=>load(file)); };
+$('demo').onclick = ()=>act(()=>load(null));
+$('play').onclick = ()=>act(()=>post(state==='playing'?'pause':'play'));
+$('stop').onclick = ()=>act(()=>post('stop'));
+refresh(); setInterval(refresh,500);
+</script>
+</body>
+</html>

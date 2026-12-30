@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentPet 3.5.1 Unified State Frame (NDJSON over USB-CDC / WebSocket / HTTP)",
+  "type": "object",
+  "required": ["v", "ts", "mood", "led", "weather", "agent_plan", "agents", "printer"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "bridge": { "type": "string" },
+    "weekday": { "type": "integer", "minimum": 0, "maximum": 6 },
+    "alert": {
+      "type": "object",
+      "description": "Empty or the highest-priority unread event. Reply with evt=ack and its numeric id. No approvals.",
+      "dependentRequired": { "event": ["tool","kind","age","page"] },
+      "properties": {
+        "event": { "type": "integer", "minimum": 1 },
+        "tool": { "type": "string" },
+        "kind": { "enum": ["waiting","error","check","done"] },
+        "age": { "type": "integer","minimum": 0 },
+        "page": { "enum": [3,4] }
+      }
+    },
+    "ts": { "type": "integer", "description": "Unix epoch seconds" },
+    "time_str": { "type": "string", "example": "10:35" },
+    "date_str": { "type": "string", "example": "2026年12月26日 · 星期六" },
+    "mood": {
+      "type": "string",
+      "enum": ["error", "waiting", "burn", "done", "coding", "printing", "idle", "sleeping"]
+    },
+    "mood_label": { "type": "string" },
+    "led": {
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["off", "solid", "breathe", "pulse", "flame"] },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "brightness": { "type": "integer", "minimum": 0, "maximum": 255 }
+      }
+    },
+    "sound": {
+      "type": "string",
+      "enum": ["none", "attention", "done", "error", "burn", "click"]
+    },
+    "weather": {
+      "type": "object",
+      "properties": {
+        "city": { "type": "string" },
+        "temp_c": { "type": "number" },
+        "min_c": { "type": ["number","null"] },
+        "max_c": { "type": ["number","null"] },
+        "humidity": { "type": ["integer","null"] },
+        "desc": { "type": "string" },
+        "icon": { "type": "string", "enum": ["", "sun", "cloud", "rain", "snow", "fog", "storm"] },
+        "age_s": { "type": "integer", "minimum": -1 },
+        "success_ts": { "type": "integer" },
+        "stale": { "type": "boolean" },
+        "live": { "type": "boolean" }
+      }
+    },
+    "agent_plan": {
+      "type": "object",
+      "properties": {
+        "age_s": { "type": "integer", "minimum": -1 },
+        "success_ts": { "type": "integer" },
+        "stale": { "type": "boolean" },
+        "live": { "type": "boolean" },
+        "site": { "type": "string" },
+        "holder": { "type": "string" },
+        "tier": { "type": "string", "enum": ["blue", "silver", "gold", "black"] },
+        "raw_quota": { "type": "number" },
+        "quota_amount": { "type": "number" },
+        "used_amount": { "type": "number" },
+        "remaining_amount": { "type": "number" },
+        "today_amount": { "type": "number" },
+        "booster_remaining": { "type": "number" },
+        "quota_rem_pct": { "type": "number" },
+        "period_rem_pct": { "type": "number" },
+        "remaining_days": { "type": "integer" },
+        "projected_gap": { "type": "number" },
+        "health": { "type": "string", "enum": ["ok", "warn", "danger", "syncing"] },
+        "updated_at": { "type": "string" },
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "amount": { "type": "number" }
+            }
+          }
+        },
+        "burn_event": {
+          "type": ["object", "null"],
+          "properties": {
+            "amount": { "type": "number" },
+            "rounded": { "type": "integer" },
+            "ts": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "properties": {
+        "running": { "type": "integer" },
+        "waiting": { "type": "integer" },
+        "done_today": { "type": "integer" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "tool": { "type": "string" },
+              "uncertain": { "type": "boolean" },
+              "project": { "type": "string" },
+              "state": { "type": "string", "enum": ["waiting", "running", "done", "error"] },
+              "summary": { "type": "string" },
+              "elapsed_s": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "printer": {
+      "type": "object",
+      "properties": {
+        "online": { "type": "boolean" },
+        "reason": { "enum": ["", "fault", "user", "runout", "check", "gcode"] },
+        "state": { "type": "string", "enum": ["offline","unknown","preparing","idle", "printing", "paused", "finished", "error"] },
+        "model": { "type": "string" },
+        "file": { "type": "string" },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "layer": { "type": "integer" },
+        "total_layers": { "type": "integer" },
+        "eta_min": { "type": "integer" },
+        "nozzle_c": { "type": ["integer","null"] },
+        "bed_c": { "type": ["integer","null"] },
+        "chamber_c": { "type": ["integer","null"] },
+        "ams": {
+          "type": "array",
+          "items": {
+            "type": ["object","string"],
+            "properties": {
+              "slot": { "type": "string" },
+              "name": { "type": "string" },
+              "color": { "type": "string" },
+              "remain_pct": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
